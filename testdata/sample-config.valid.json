@@ -1,0 +1,7 @@
+{
+  "environment": "production",
+  "debug": false,
+  "service": { "name": "billing-api" },
+  "tls": { "enabled": true },
+  "server": { "port": 443 }
+}

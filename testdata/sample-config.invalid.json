@@ -1,0 +1,7 @@
+{
+  "environment": "production",
+  "debug": true,
+  "service": { "name": "Bad_Name" },
+  "tls": { "enabled": true },
+  "server": { "port": 8080 }
+}

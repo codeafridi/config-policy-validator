@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "prod-no-debug",
+      "description": "If environment is production, debug must be false",
+      "when": { "path": "environment", "equals": "production" },
+      "require": [{ "path": "debug", "equals": false }]
+    },
+    {
+      "id": "high-port",
+      "description": "Non-production or non-TLS setups must bind to a high port",
+      "when": {
+        "any": [
+          { "path": "environment", "notEquals": "production" },
+          { "path": "tls.enabled", "equals": false }
+        ]
+      },
+      "require": [{ "path": "server.port", "gt": 1024 }]
+    },
+    {
+      "id": "prod-tls-standard-port",
+      "description": "Production with TLS must use port 443",
+      "when": {
+        "all": [
+          { "path": "environment", "equals": "production" },
+          { "path": "tls.enabled", "equals": true }
+        ]
+      },
+      "require": [{ "path": "server.port", "equals": 443 }]
+    },
+    {
+      "id": "allowed-env",
+      "description": "Environment must be a known value",
+      "require": [
+        { "path": "environment", "in": ["development", "staging", "production"] }
+      ]
+    },
+    {
+      "id": "service-name-shape",
+      "description": "Service name should match naming convention",
+      "require": [{ "path": "service.name", "matches": "^[a-z][a-z0-9-]+$" }]
+    }
+  ]
+}
